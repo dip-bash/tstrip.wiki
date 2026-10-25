@@ -8,15 +8,15 @@ beyond `creack/pty`, `BurntSushi/toml` and `golang.org/x/term`.
 ```
 attach (default):
   ┌────────────────────┐    unix socket, framed messages
-  │  ananta (client)   │<-------------------------------->┌─────────────────────┐
+  │  ananta (client)   │<--------------------------------> ┌─────────────────────┐
   │  relays keystrokes │  MsgInput ->         <- MsgOutput │ ananta server/Setsid│
   │  draws frames      │  MsgResize ->         <- MsgSetup │ ends every PTY/mux  │
-  └────────────────────┘                     <- MsgEnded └─────────────────────┘
+  └────────────────────┘                       <- MsgEnded └─────────────────────┘
 
 local (ananta local):
-  ┌───────────────────────────────────┐
+  ┌────────────────────────────────────────────┐
   │ one process: input -> mux loop -> terminal │
-  └───────────────────────────────────┘
+  └────────────────────────────────────────────┘
 ```
 
 ## Package map

@@ -15,7 +15,7 @@ copy mode, and tmux-style persistent sessions (detach / reattach).
  │             │                          │           │
  │  pane       │  focused pane            │  pane     │
  │             │                          │  ┌──────┐ │
- │             │                          │  │ stacked │
+ │             │                          │  │stack │ │
  │             │                          │  └──────┘ │
  └─────────────┴──────────────────────────┴───────────┘
   1 │ 2/2  · copy · ·—————————  connected  ———————————·  cpu mem net  21:47 ?  help

@@ -18,7 +18,7 @@ copy mode, and tmux-style persistent sessions (detach / reattach).
  │             │                          │  │stack │ │
  │             │                          │  └──────┘ │
  └─────────────┴──────────────────────────┴───────────┘
-  1 │ 2/2  · copy · ·—————————  connected  ———————————·  cpu mem net  21:47 ?  help
+  1 │ 2/2  · copy · ·—————————  connected  ———————————·  cpu mem net  21:47 ? help
 ```
 
 ## Quick start

@@ -44,6 +44,38 @@ ananta server NAME internal: used by `ananta` to spawn the daemon
 `ananta ls` also pings every socket it finds and deletes the stale ones (from
 a crashed server, when the socket no longer accepts a connection).
 
+## Control a running session
+
+Once a session is running, any shell or script can drive it with
+`ananta <command> ...`. The program to run always goes in **double quotes,
+as one argument**:
+
+```
+ananta open "htop" -n 3 -w 0.33 -s test   # htop, workspace 3, 33% wide, session "test"
+ananta open "tail -f /var/log/syslog" --below
+ananta open "make watch" -k                # -k / --keep-focus: don't move keyboard focus to it
+ananta open "htop" --focus -n 3            # --focus: also switch the view to that workspace
+ananta open                                # no program: a new shell
+ananta workspace 3                         # switch the view to workspace 3
+ananta focus left|right|up|down            # move focus
+ananta width 50%                           # set the focused column's width
+ananta send -e "make test"                 # type into the focused pane (-e presses Enter)
+ananta close                               # close the focused pane
+ananta list                                # list panes (id, workspace, column, width, program)
+ananta action overview                     # run any action by name, as if its key was pressed
+ananta action goto_workspace 2
+```
+
+Flags may go before or after the program. `-s NAME` picks the session;
+otherwise it defaults to the session you are inside (every pane has
+`ANANTA_SESSION` and `ANANTA_PANE` set), else `main`. Inside `ananta local`
+there is no session, so name one with `-s`.
+
+`-p ID` targets a specific pane (get ids from `ananta open` or `ananta
+list`). It works on `close`, `send`, and `width`.
+
+`ananta help` prints this usage.
+
 ## Files on disk
 
 Everything lives under `$XDG_RUNTIME_DIR/ananta-<uid>/` (or the temp dir),

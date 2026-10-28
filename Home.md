@@ -38,7 +38,7 @@ Go deeper:
 
 * [Getting Started](Getting-Started) - first run, detach, reattach
 * [Key Bindings](Key-Bindings) - the full chord table (leader-based)
-* [Sessions](Sessions) - persistent background servers, `ananta ls`, `ananta kill`
+* [Sessions](Sessions) - persistent background servers, `ananta ls`, `ananta kill`, Control a running session
 * [Workspaces and Layout](Workspaces-and-Layout) - columns, stacking, scrolling modes, overview
 * [Configuration](Configuration) - every option in `config.toml`
 * [Status Bar](Status-Bar) - built-in and custom shell widgets

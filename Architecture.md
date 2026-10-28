@@ -34,6 +34,7 @@ local (ananta local):
 | `internal/mux` | `mux.go` + friends | the multiplexer (all user-visible behaviour) |
 | `internal/stats` | `stats.go` | `/proc` & `/sys` sampling + custom command widgets |
 | `internal/clipboard` | `clipboard.go` | OSC 52 pack + native tool drivers |
+| `internal/width` | `width.go` | display width of text (CJK / emoji take 2 cells) |
 
 The `internal/mux` sub-map is documented at length in the package comment
 (`mux.go`, lines 1-16) and in the README - the same list is also the
@@ -41,7 +42,7 @@ recommended reading order for a new contributor:
 
 ```
 mux.go layout.go actions.go keyboard.go mouse.go render.go bar.go
-help.go selection.go copymode.go scrollback.go
+help.go selection.go copymode.go scrollback.go wallpaper.go control.go
 ```
 
 ## The main loop (mux)

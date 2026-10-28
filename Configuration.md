@@ -19,7 +19,7 @@ default changes:
 
 ```toml
 leader = "alt"             # alt | super | ctrl | ctrl+alt | ...
-kitty_keyboard = "auto"    # auto (on when leader needs it) | on | off
+extended_keys = "auto"     # auto (on when leader needs it) | on | off
 
 shell = ""
 mouse = true
@@ -32,7 +32,6 @@ border_style = "single"    # single | double | heavy | ascii
 column_widths = [0.33, 0.5, 0.66, 1.0]
 default_column_width = 0.5
 resize_step = 0.05
-quit_on_last_exit = true
 scrollback_lines = 10000
 
 prefix = ""                # e.g. "ctrl+b" to enable prefix mode
@@ -41,7 +40,7 @@ prefix = ""                # e.g. "ctrl+b" to enable prefix mode
 position = "bottom"        # top | bottom | hidden
 interval = 1.0             # widget refresh period, seconds
 separator = " │ "
-left   = ["workspaces", "columns", "mode"]
+left   = ["session", "workspaces", "columns", "mode"]
 center = ["message"]
 right  = ["cpu", "mem", "net", "battery", "time", "help"]
 time_format = "15:04"
@@ -73,7 +72,7 @@ selection_fg = "#eceff4"
 | Option | Default | Meaning |
 |---|---|---|
 | `leader` | `alt` | The modifier used in every `leader+...` binding. `super`/`ctrl` require a terminal that speaks the [kitty keyboard protocol](https://sw.kovidgoyal.net/kitty/keyboard-protocol/). Plain terminals cannot send super, and ctrl+h/i/j/m overlap backspace/tab/enter, so `alt` is the safe default. |
-| `kitty_keyboard` | `auto` | `on` always requests the protocol, `off` never, `auto` enables it when the leader or any binding needs it. |
+| `extended_keys` | `auto` | `on` always requests the extended keyboard protocol, `off` never, `auto` enables it when the leader or any binding needs it. |
 | `shell` | `$SHELL` | The program each empty pane runs. |
 | `mouse` | `true` | Master switch for all mouse handling; turns off the terminal mouse-report injection. |
 | `animate` | `true` | Smooth scroll / zoom / column-resize animation. |
@@ -86,7 +85,7 @@ selection_fg = "#eceff4"
 | `default_column_width` | `0.5` | Width fraction of a new column. |
 | `resize_step` | `0.05` | Step for `grow`/`shrink`. |
 | `scrollback_lines` | `10000` | History lines per pane (0 disables). |
-| `quit_on_last_exit` | `true` | End the session when the final pane's shell exits. |
+| `wallpaper` | `"default"` | Wallpaper program behind panes: `"default"` (wallpaper.toml), another file from the same folder, or `"none"`. |
 | `prefix` | empty | tmux-style prefix chord; enables `[prefix_keys]`. |
 
 Colours accept `"#rrggbb"`, a 0..255 palette index, or `"default"`

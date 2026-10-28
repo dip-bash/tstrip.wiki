@@ -56,7 +56,6 @@ bindings you added or removed.
 | `alt+=` | widen (`grow`) |
 | `alt+-` | narrow (`shrink`) |
 | `alt+c` | toggle always-centered vs PaperWM-style scrolling |
-| `alt+C` | center the focused column once |
 
 ## Workspaces
 
@@ -73,7 +72,6 @@ bindings you added or removed.
 |---|---|
 | `alt+o` | toggle overview (all workspaces, zoomed out) |
 | `alt+a` | enter copy mode (vim visual selection) |
-| `alt+p` | paste the last copied text |
 | `alt+b` | show / hide the status bar |
 | `alt+/` | help overlay |
 | `shift+pageup` / `shift+pagedown` | scroll history / back to live |

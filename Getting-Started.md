@@ -14,8 +14,8 @@ files don't exist.
 
 ## 2. Write your config
 
-`./ananta --init` copies the embedded default config to
-`~/.config/ananta/config.toml` and exits. `./ananta --print-config` prints the
+`./ananta -init` copies the embedded default config to
+`~/.config/ananta/config.toml` and exits. `./ananta -print-config` prints the
 same defaults to stdout.
 
 You don't need a config file at all - the embedded defaults are always merged

@@ -61,7 +61,5 @@ Session names may contain letters, digits, `.`, `_`, `-` (max 48 chars, see
 
 * `leader+Q` inside the session - ends it; attached clients get "session ended".
 * `ananta kill NAME` - from any terminal.
-* `quit_on_last_exit = true` (default) - the session ends itself when the
-  last pane's shell exits.
 * `leader+d` / `alt+d` **only detaches**; the session keeps running and can
   be re-attached later.

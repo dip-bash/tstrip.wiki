@@ -1,89 +1,106 @@
 # Workspaces and Layout
 
-ananta is a scrolling strip manager, not a classic grid: workspaces contain
-columns, columns contain vertically stacked panes, and the strip is usually
-wider than the screen.
+Ananta is a **scrolling strip manager**, not a classic fixed grid. Workspaces contain columns, columns contain vertically stacked panes, and the strip is usually wider than your screen — so you scroll left and right to see more columns.
+
+> 📸 **Screenshot coming here:** Three columns on a strip, with the viewport showing only part of them.
+> 🎬 **Video coming here:** Columns sliding into view as you focus them.
 
 ## The model
 
 ```
-strip (endless width)              screen (your terminal)
-[ col A ][ col B ][ col C ][ ... ]   <------ viewport W cells ------>
+strip (endless width)                    screen (your terminal)
+[col A][ col B ][ col C ][ col D ... ]   <------ viewport ------>
 ```
 
-* There are always **9 workspaces** (`alt+1`..`alt+9`).
-* A **column** is a vertical stack of 1..N panes; every pane in a column has
-  the same width.
-* Column width is stored as a *fraction of the screen*
-  (`default_column_width`, default 0.5), so proportions survive resizes.
-* The focused column gets bright borders / a bright title; within a column
-  the focused pane is what receives your keystrokes.
+* There are always **9 workspaces** (`alt+1` … `alt+9`).
+* A **column** is a vertical stack of 1…N panes. Every pane in a column has the same width.
+* Column width is stored as a **fraction of the screen** (default 0.5), so proportions survive resizes.
+* The focused column gets a bright border and title. Inside a column, the focused pane receives your keystrokes.
 
 ## Focus navigation
 
-* `alt+h/j/k/l` (and arrows): step between columns and between panes inside a
-  stack.
-* In the default `fit` scroll mode the strip glides just enough to reveal the
-  focused column; in `center` mode it glides to put the focused column in the
-  exact middle.
-* Clicks focus too, so does the mouse wheel left/right (`dir == wheel` on a
-  pane scrolls it, but horizontal wheel focuses columns).
+| Press | What it does |
+|---|---|
+| `alt+h` / `alt+left` | Focus column left |
+| `alt+l` / `alt+right` | Focus column right |
+| `alt+j` / `alt+down` | Focus pane below |
+| `alt+k` / `alt+up` | Focus pane above |
+| `alt+home` | Focus first column |
+| `alt+end` | Focus last column |
+
+Clicking also focuses. The mouse wheel on a pane scrolls it; horizontal wheel focuses columns.
+
+There are two scrolling modes (toggle with `alt+c`):
+
+* **`fit`** (default, PaperWM style) — the strip glides just enough to reveal the focused column.
+* **`center`** (niri-like) — the focused column stays in the exact middle.
+
+Animation can be turned off with `animate = false` in `config.toml`.
 
 ## Stacks
 
-A column with more than one pane is a *stack*: its panes split the height
-evenly (`paneHeight` divides the tile height).
+A column with more than one pane is a **stack**. Its panes split the height evenly.
 
-* `alt+enter` opens a new **column** to the right of the focused one.
-* `alt+s` opens a new pane **below** the focused one (new stack entry).
-* `alt+,` stacks the focused pane into the column to its left.
-* `alt+.` pops it back out into its own column.
-* `alt+H/J/K/L` (or shift + arrows) move columns/panes around.
+| Press | What it does |
+|---|---|
+| `alt+enter` | Open a new **column** to the right |
+| `alt+s` | Open a new pane **below** the focused one (new stack entry) |
+| `alt+,` | Stack the focused pane into the column to its left |
+| `alt+.` | Pop the focused pane out into its own column |
+| `alt+H` / `alt+L` | Move the focused column left / right |
+| `alt+J` / `alt+K` | Move the focused pane down / up |
+
+> 📸 **Screenshot coming here:** A column stacked with three panes.
+> 🎬 **Video coming here:** Stacking panes, then popping one back out.
 
 ## Widths
 
-* `alt+r` cycles the focused column through `column_widths` (default
-  0.33 / 0.5 / 0.66 / 1.0).
-* `alt+f` maximizes to a full screen and restores.
-* `alt+=` / `alt+-` widen / narrow by `resize_step` (default 0.05).
-* `alt+c` switches scrolling mode; `alt+C` centers the focused column once.
+| Press | What it does |
+|---|---|
+| `alt+r` | Cycle through preset widths (`column_widths`) |
+| `alt+f` | Maximize the focused column, or restore |
+| `alt+=` | Widen by `resize_step` (default 0.05) |
+| `alt+-` | Narrow by `resize_step` |
 
-## Scrolling modes (`scroll_mode` in config, toggled live with `alt+c`)
+Default presets: `0.33`, `0.5`, `0.66`, `1.0` (one third, half, two thirds, full).
 
-* **`fit`** (default, PaperWM style): the viewport only scrolls as far as
-  needed for the focused column to be fully visible.
-* **`center`** (niri-like "always"): the focused column is kept centered.
-
-Animation can be disabled entirely with `animate = false` (positions are then
-set instantly).
+Columns never get narrower than 12 cells, so layouts degrade gracefully on narrow terminals.
 
 ## Workspaces
 
-* `alt+1..9` - go to workspace N directly.
-* `alt+pagedown` / `alt+pageup` - cycle through **all** workspaces,
-  including empty ones.
-* The mouse wheel in overview mode and the bar's workspace tabs step only
-  across *visible* (non-empty) workspaces plus the current one.
-* `alt+1` never creates panes; entering an empty workspace shows
-  `"empty workspace - press alt+enter to open a terminal"`.
+There are always 9 workspaces.
+
+| Press | What it does |
+|---|---|
+| `alt+1` … `alt+9` | Go to workspace N directly |
+| `alt+pagedown` | Next workspace (including empty ones) |
+| `alt+pageup` | Previous workspace |
+
+`alt+1` never creates panes. Entering an empty workspace shows: *"empty workspace — press alt+enter to open a terminal"*.
+
+> 📸 **Screenshot coming here:** The status bar showing workspace tabs.
+> 🎬 **Video coming here:** Switching between workspaces with `alt+1`…`alt+9`.
 
 ## Overview (`alt+o`)
 
-The overview zooms the whole layout out to `overview_scale` (default 0.3) and
-stacks all workspaces vertically with a small gap. It shows live-scaled
-**thumbnails** of the real pane content - the PTYs are never resized for it,
-only redrawn smaller.
+The overview zooms the whole layout out (default scale 0.3) and stacks all workspaces vertically with a small gap. It shows live-scaled **thumbnails** of the real pane content — the PTYs are never resized, only redrawn smaller.
 
-* Mouse wheel / `k` / `j` move between workspaces.
-* Horizontal wheel / `h` / `l` move between columns.
-* Click a pane (or press `enter`) to zoom in and focus it; a clicked window
-  glides to the center.
+| Press / action | What it does |
+|---|---|
+| `alt+o` | Toggle the overview |
+| Mouse wheel / `k` / `j` | Move between workspaces |
+| Horizontal wheel / `h` / `l` | Move between columns |
+| Click a pane (or `enter`) | Zoom in and focus it |
 
-## Geometry notes
+> 📸 **Screenshot coming here:** The overview showing all workspaces with live thumbnails.
+> 🎬 **Video coming here:** Using the overview to find and focus a pane.
 
-* While a resize animation is playing, apps are already reflowed to the
-  *target* layout (`syncSizes`), so a resize triggers exactly one reflow.
-* The status bar occupies one row (`bar.position`, default `bottom`);
-  `barVisible` and `tileH` exclude it from the tile area.
-* Narrow terminals clamp columns to a minimum of 12 columns
-  (`minColW`), so layouts degrade gracefully instead of mangling panes.
+## Geometry notes (for the curious)
+
+* While a resize animation plays, apps are already reflowed to the target layout — exactly one reflow per resize.
+* The status bar takes one row (top or bottom); the tile area excludes it.
+* Narrow terminals clamp columns to a minimum of 12 cells.
+
+---
+
+**Next:** [Configuration](Configuration) explains how to change widths, scrolling mode, borders, and more.

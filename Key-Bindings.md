@@ -1,117 +1,125 @@
 # Key Bindings
 
-All bindings are in `[keys]` of `~/.config/ananta/config.toml` with the syntax
-`"chord" = "action [argument]"`. A chord is a modifier chain plus a key, e.g.
-`"alt+h"`, `"ctrl+shift+pagedown"`, `"leader+D"`. `leader` expands to the
-configured leader modifier.
+Ananta is controlled mostly with the keyboard. Every shortcut is a **chord**: a modifier key plus another key, written like `leader+enter`.
 
-**This page documents the defaults.** Press `leader+/` inside ananta to see a
-scrollable help overlay generated from your *live* config, including any
-bindings you added or removed.
+By default the leader key is **alt**, so `leader+enter` means `alt+enter`. You can change the leader in `config.toml` (see [Configuration](Configuration)).
 
-## Lexicon
+> 🎬 **Video coming here:** A quick tour of the most-used shortcuts.
 
-* **Column** - a vertical stack of panes that always occupies the full height of the tile area.
-* **Workspace** - one strip of columns. There are always 9; `alt+1..9`.
+## The most important shortcuts (leader = alt)
 
-## Focus and movement (leader = alt)
-
-| Chord | Action |
+| Press | What it does |
 |---|---|
-| `alt+h` / `alt+left` | focus column left |
-| `alt+l` / `alt+right` | focus column right |
-| `alt+j` / `alt+down` | focus pane below |
-| `alt+k` / `alt+up` | focus pane above |
-| `alt+home` | focus first column |
-| `alt+end` | focus last column |
+| `alt+enter` | Open a new pane (new column to the right) |
+| `alt+s` | Stack a new pane below the focused one |
+| `alt+w` | Close the focused pane |
+| `alt+h` / `alt+l` / `alt+j` / `alt+k` | Focus column left / right / pane down / pane up |
+| `alt+arrows` | Same as `h`/`l`/`j`/`k` (left/right/down/up) |
+| `alt+1` … `alt+9` | Go to workspace 1 … 9 |
+| `alt+o` | Open the overview (see all workspaces at once) |
+| `alt+a` | Enter copy mode (select text with the keyboard) |
+| `alt+b` | Show or hide the status bar |
+| `alt+/` | Open the help overlay (shows your live bindings) |
+| `alt+d` | Detach (session keeps running in the background) |
+| `alt+Q` | Quit the session for good |
 
-## Rearranging
+> 📸 **Screenshot coming here:** The help overlay opened with `alt+/`.
+> 🎬 **Video coming here:** Using the shortcuts above, one by one.
 
-| Chord | Action |
+## Moving and rearranging
+
+| Press | What it does |
 |---|---|
-| `alt+H` (shift+h) / `alt+shift+left` | move column left |
-| `alt+L` / `alt+shift+right` | move column right |
-| `alt+J` / `alt+shift+down` | move pane down |
-| `alt+K` / `alt+shift+up` | move pane up |
-| `alt+,` | stack the focused pane into the column to its left |
-| `alt+.` | pop the focused pane out into its own column |
+| `alt+H` / `alt+L` | Move the focused column left / right |
+| `alt+J` / `alt+K` | Move the focused pane down / up in its stack |
+| `alt+,` | Stack the focused pane into the column to its left |
+| `alt+.` | Pop the focused pane out into its own column |
+| `alt+home` | Focus the first column |
+| `alt+end` | Focus the last column |
 
-## Creating and closing panes
+## Resizing columns
 
-| Chord | Action |
+| Press | What it does |
 |---|---|
-| `alt+enter` | open a new column to the right (`new_pane`) |
-| `alt+s` | stack a new pane below the focused one (`new_pane_below`) |
-| `alt+w` | close pane |
-
-`new_pane` and `new_pane_below` take an optional command; a bound value of
-`"leader+g" = "new_pane git status"` replaces the shell with that command.
-
-## Widths
-
-| Chord | Action |
-|---|---|
-| `alt+r` | cycle through `column_widths` presets |
-| `alt+f` | maximize / restore column |
-| `alt+=` | widen (`grow`) |
-| `alt+-` | narrow (`shrink`) |
-| `alt+c` | toggle always-centered vs PaperWM-style scrolling |
+| `alt+r` | Cycle through preset widths |
+| `alt+f` | Maximize the focused column (or restore it) |
+| `alt+=` | Widen the focused column |
+| `alt+-` | Narrow the focused column |
+| `alt+c` | Toggle between "fit" and "centered" scrolling |
 
 ## Workspaces
 
-| Chord | Action |
+There are always 9 workspaces (`alt+1` … `alt+9`).
+
+| Press | What it does |
 |---|---|
-| `alt+pagedown` | next workspace (however empty) |
-| `alt+pageup` | previous workspace |
-| `alt+1` .. `alt+9` | go to workspace N |
-| `alt+!` `alt+@` `alt+#` | move the focused pane to workspace 1 / 2 / 3 |
+| `alt+pagedown` | Next workspace |
+| `alt+pageup` | Previous workspace |
+| `alt+!` … `alt+(` | Move the focused pane to workspace 1 … 9 |
 
-## Views and modes
+> 📸 **Screenshot coming here:** The overview showing all 9 workspaces stacked.
+> 🎬 **Video coming here:** Moving panes between workspaces.
 
-| Chord | Action |
+## Copy mode (`alt+a`)
+
+Copy mode turns your pane into a vim-style text browser over the whole screen and scrollback history.
+
+| Press | What it does |
 |---|---|
-| `alt+o` | toggle overview (all workspaces, zoomed out) |
-| `alt+a` | enter copy mode (vim visual selection) |
-| `alt+b` | show / hide the status bar |
-| `alt+/` | help overlay |
-| `shift+pageup` / `shift+pagedown` | scroll history / back to live |
-| `alt+d` | detach (session keeps running) |
-| `alt+Q` | quit the session |
+| `h j k l` | Move the cursor by cells |
+| `w b e` | Move by word |
+| `0 ^ $` | Start of line / first non-blank / last non-blank |
+| `gg` `G` | Top of history / last row |
+| `H M L` | Top / middle / last of the visible screen |
+| `{` `}` | Previous / next paragraph |
+| `ctrl+u` / `ctrl+d` | Half page up / down |
+| `ctrl+b` / `ctrl+f` | Page up / down |
+| `v` | Start character-wise selection |
+| `V` | Start line-wise selection |
+| `ctrl+v` | Start block selection |
+| `o` | Swap the two ends of the selection |
+| `y` | Copy the selection |
+| `Enter` | Copy and leave copy mode |
+| `Esc` | Leave without copying |
 
-## Unbound keys
+Counts work too: `3j` moves down 3 cells, `5w` moves 5 words.
 
-Anything not bound is forwarded to the focused pane verbatim, mouse events
-included (see [Mouse and Selection](Mouse-and-Selection)).
+> 📸 **Screenshot coming here:** Copy mode with a selection active and the bar showing the selection type.
+> 🎬 **Video coming here:** Selecting and copying text in copy mode.
 
-The prefix key itself is never lost when a prefix is configured: while ananta
-waits for the key that completes a prefix, pressing the prefix chord again
-sends the prefix key *as input* to the focused app (`keyboard.go` appends
-`k.Raw` instead of re-arming the prefix).
-## Rebinding
+## Mouse
+
+| Action | What it does |
+|---|---|
+| Click inside a pane | Focus that pane |
+| Drag inside a pane | Select text (released copies it) |
+| Mouse wheel over a pane | Scroll its history |
+| Click in the overview | Focus and center that pane |
+| Hold `shift` + click | Force ananta's selection over an app that owns the mouse |
+
+See [Mouse and Selection](Mouse-and-Selection) for details.
+
+> 📸 **Screenshot coming here:** A drag selection inside a pane being copied.
+> 🎬 **Video coming here:** Mouse focus, drag selection, and wheel scrolling.
+
+## Changing the bindings
+
+All bindings live in `[keys]` of `~/.config/ananta/config.toml`:
 
 ```toml
 [keys]
-"leader+h" = "focus_left"        # default shown; change freely
-"alt+1"    = "goto_workspace 1"  # explicit chord, ignores the leader
-"leader+w" = "none"              # remove a default binding
+"leader+h" = "focus_left"        # change freely
+"alt+1"    = "goto_workspace 1"  # exact chord, ignores the leader
+"leader+w" = "none"              # remove this default binding
 ```
 
-The first word of an action value is the action name; everything after the
-first space is its argument. The full action list lives in
-`internal/config/actions.go`; unknown names produce a warning in the status
-bar on startup.
+The first word after `=` is the action name. Everything after the first space is its argument.
 
-## Prefix mode (tmux-style)
+Press `alt+/` inside ananta to see a scrollable help overlay generated from **your** live config — including any bindings you added or removed.
 
-Off by default. Set
+> 📸 **Screenshot coming here:** A custom `config.toml` with rebound keys.
+> 🎬 **Video coming here:** Changing a key binding in `config.toml` and seeing it take effect.
 
-```toml
-prefix = "ctrl+b"
+---
 
-[prefix_keys]
-"n" = "new_pane"
-```
-
-and `ctrl+b` becomes a one-shot prefix exactly like tmux: the next key press
-is looked up in `[prefix_keys]`, or typed through to the app if unmatched
-(after the prefix key is sent as-is when pressed twice).
+**Tip:** If a shortcut seems to do nothing, it may be forwarded to the program running inside the pane instead. Apps like vim or htop that ask for the mouse receive mouse events themselves; hold `shift` to force ananta's own selection.

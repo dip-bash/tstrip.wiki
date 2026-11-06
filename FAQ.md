@@ -1,65 +1,60 @@
 # FAQ
 
-**Is ananta a tmux replacement?**
-Partly. Sessions (detach/reattach, `ls`, `kill`, server/client split) mirror
-tmux. Layouts don't: there is one endless scrolling strip per workspace, not
-a fixed split grid, and there are no "windows" you tile by ratios - you stack
-panes into columns and the strip scrolls.
+Friendly answers to common questions.
 
-**Why "columns of panes" instead of arbitrary splits?**
-With scrolling-first design (like niri/PaperWM) every column is a fixed
-fraction of the screen width; that makes resize behavior and animation
-predictable. Vertical stacking inside a column gives you arbitrary counts.
+## Is ananta a tmux replacement?
 
-**Can I use it over SSH?**
-Yes - that's what the session model is for. `ananta ls` shows all your
-sessions on the remote box, detach with `alt+d`, come back later. The OSC 52
-clipboard even crosses the SSH hop (see
-[Copy and Paste](Copy-and-Paste)).
+Partly. Sessions (detach/reattach, `ls`, `kill`, the server/client split) work like tmux. Layouts do not: ananta has one endless scrolling strip per workspace, not a fixed split grid, and there are no "windows" tiled by ratios — you stack panes into columns and the strip scrolls.
 
-**How many clients can be attached?**
-One at a time. A second attach "steals" the session and the first client
-exits with a notice - handy for moving between machines.
+## Why columns of panes instead of arbitrary splits?
 
-**Why is my pane dim/cursor-less when the terminal disconnects badly?**
-The client terminal is exactly at the dimension it reported; a broken-resize
-(SSH window shrinking races) makes the *server* resize all panes. Check
-[Troubleshooting](Troubleshooting).
+With a scrolling-first design (like niri and PaperWM), every column is a fixed fraction of the screen width. That makes resizing and animation predictable. Vertical stacking inside a column gives you as many panes as you want.
 
-**Does the mouse thing respect my app?**
-Yes: apps that enable mouse reporting get the raw events; ananta's own
-drag-selection/scrolling only happen for apps that did not ask for the mouse.
-Hold `shift` to force ananta's selection any time.
+## Can I use it over SSH?
 
-**What does the leader key get typed through?**
-A chord that matches nothing in `[keys]` (with no `prefix` set) is forwarded
-verbatim. Under `prefix`, an unmatched key after the prefix is also typed
-through; pressing the prefix chord while pending sends the literal key.
+Yes — that is what the session model is for. `ananta ls` shows all your sessions on the remote box. Detach with `alt+d`, close SSH, and come back later. The OSC 52 clipboard even crosses the SSH hop (see [Copy and Paste](Copy-and-Paste)).
 
-**Why does scrolling the wheel send arrows to my pager?**
-Full-screen apps that disabled mouse mode get arrow keys for the wheel,
-like a regular terminal - the alternates' own history does not exist for
-them, see [Scrollback](Scrollback).
+## How many clients can be attached?
 
-**Where is the state? Is there any?**
-There is no directory of persisted sessions to inspect. A session is only
-the daemon process plus its unix socket; everything (panes, emulators) is
-in memory. Killing the machine loses it, like tmux without plugins.
+One at a time. A second attach "steals" the session and the first client exits with a notice — handy for moving between machines.
 
-**Something in /proc and /sys concerns?**
-Stat widget sampling happens server-side with its own goroutines; errors
-(disks full etc.) are non-fatal.
+## Why is my pane dim or cursor-less after a bad disconnect?
 
-**What's a good minimal config?**
+The client terminal is exactly the size it reported. A broken resize (SSH window shrinking mid-session) makes the server resize all panes. Attach again in a correctly-sized terminal, or resize the window to force a `SIGWINCH`. See [Troubleshooting](Troubleshooting).
+
+## Does the mouse respect my app?
+
+Yes. Apps that enable mouse reporting get the raw events. Ananta's own drag-selection and scrolling only happen for apps that did not ask for the mouse. Hold `shift` to force ananta's selection at any time.
+
+## What does the leader key get typed through?
+
+A chord that matches nothing in `[keys]` (with no `prefix` set) is forwarded verbatim to the pane. Under `prefix`, an unmatched key after the prefix is also typed through; pressing the prefix chord while pending sends the literal key.
+
+## Why does scrolling the wheel send arrows to my pager?
+
+Full-screen apps that disabled mouse mode get arrow keys for the wheel, like a regular terminal. Alternate screens have no history for them, so the wheel becomes arrows. See [Scrollback](Scrollback).
+
+## Where is the state? Is anything saved to disk?
+
+There is no folder of persisted sessions. A session is only the daemon process plus its unix socket — everything (panes, emulators) lives in memory. Killing the machine loses it, like tmux without plugins.
+
+## What about /proc and /sys?
+
+Stat-widget sampling happens server-side in its own goroutines. Errors (full disks, etc.) are non-fatal.
+
+## What is a good minimal config?
 
 ```toml
 leader = "alt"
+
 [bar]
 right = ["time"]
 ```
 
-returns everything to defaults.
+Everything else returns to its default.
 
-**Where does the name come from?**
-"Ananta" (Sanskrit) means "infinite/endless", like the horizontal strip of
-columns.
+## Where does the name come from?
+
+"Ananta" (Sanskrit) means "infinite" or "endless" — like the horizontal strip of columns your panes live on.
+
+> 🎬 **Video coming here:** A rapid-fire round of the most-asked questions, answered live.

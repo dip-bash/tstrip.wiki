@@ -1,60 +1,58 @@
 # Copy Mode
 
-`alt+a` (`copy_mode`) turns the focused pane into a vim-like text browser
-with a cursor, working over the **entire scrollback plus screen** - the same
-"logical rows" address space the mouse selection uses. Press the same key
-again (or `Esc` / `q`) to leave with nothing copied.
+`alt+a` (`copy_mode`) turns the focused pane into a vim-like text browser. It works over the **entire screen plus scrollback history** — not just what is visible right now. Press `alt+a` again (or `Esc` / `q`) to leave without copying anything.
 
-## Motions
+> 📸 **Screenshot coming here:** Copy mode with the cursor over historical text.
+> 🎬 **Video coming here:** Entering copy mode, selecting text, copying it, and leaving.
+
+## Moving around
 
 | Keys | Motion |
 |---|---|
-| `h j k l`, arrows | move by cells (with `count`) |
-| `0` | start of line (`^` = first non-blank, `$`/`end` = last non-blank) |
-| `w b e`, `W B E` | word motions, treating each row as text ending with newline |
-| `f F t T` | find character (repeatable with `;` and `,`) |
-| `g` `G` | top of history / last non-blank row |
-| `{` `}` | previous / next paragraph |
-| `H M L` | top / middle / last of the visible screen |
-| `ctrl+u ctrl+d` | half page (with count) |
-| `ctrl+b ctrl+f`, pgup/pgdn | page |
+| `h j k l`, arrows | Move by cells (works with a count, e.g. `3j`) |
+| `0` | Start of line |
+| `^` | First non-blank character |
+| `$` / `end` | Last non-blank character |
+| `w b e` | Word forward / backward / end of word |
+| `W B E` | WORD motions (whitespace-separated) |
+| `f F t T` | Find a character forward / backward / till / backward-till |
+| `;` / `,` | Repeat find / reverse repeat |
+| `g` | Top of history |
+| `G` | Last non-blank row |
+| `{` `}` | Previous / next paragraph |
+| `H M L` | Top / middle / last of the visible screen |
+| `ctrl+u` / `ctrl+d` | Half page up / down (with count) |
+| `ctrl+b` / `ctrl+f` | Page up / down |
+| `pgup` / `pgdn` | Page up / down |
 
-Counts work: `3j`, `12w`, `5f,`. `end`-style `Home` works too.
+Counts work: `3j`, `12w`, `5f,`.
 
-## Panning
-
-The pane auto-scrolls to keep the copy cursor visible
-(`cmEnsureVisible`); anchoring works exactly like manual scrolling and is
-cleared when you leave the mode into the live screen.
-
-## Selections
+## Making a selection
 
 | Keys | Selection |
 |---|---|
-| `v` | character-wise (`VISUAL`) |
-| `V` | line-wise (`V-LINE`) |
-| `ctrl+v` | block selection (`V-BLOCK`) |
-| `o` / `O` | swap cursor / anchor ends |
+| `v` | Character-wise selection |
+| `V` | Line-wise selection |
+| `ctrl+v` | Block (rectangular) selection |
+| `o` / `O` | Swap the cursor and anchor ends |
 
-With an active selection the [bar](Status-Bar) shows the kind; pressing the
-selection key again changes/turns it off.
+With an active selection, the status bar shows the kind. Pressing the selection key again changes it or turns it off.
 
 ## Copying
 
-* `y` - copies the selection (or the cursor row as line-wise if none).
-* `Enter` - same, and leaves copy mode.
-* `Y` - force line-wise copy of the selection.
+| Press | What it does |
+|---|---|
+| `y` | Copy the selection (or the cursor row if nothing is selected) |
+| `Enter` | Copy, then leave copy mode |
+| `Y` | Force line-wise copy of the selection |
 
-Copied text goes through the normal pipeline: OSC 52 to the client terminal +
-native tools (`wl-copy`/`xclip`/`xsel`/`termux-clipboard-set`/`pbcopy`) and
-fills the in-session `paste` buffer (`alt+p`). See
-[Copy and Paste](Copy-and-Paste).
+Copied text goes through the normal pipeline: OSC 52 to your terminal plus native tools (`wl-copy`/`xclip`/`xsel`/`termux-clipboard-set`/`pbcopy`), and it fills the in-session `paste` buffer (`alt+p`). See [Copy and Paste](Copy-and-Paste).
 
-## Notes and gotchas
+## Notes
 
-* The mouse is keyboard-only here: mouse events are ignored in copy mode.
-* Rows are reconstructed from emulator glyphs; some spacing oddities can
-  appear where the app filled the cell with double-width characters (not
-  supported yet).
-* `alt+a` was chosen because tmux' classic `alt+[` collides with the escape
-  reporting of emulated apps.
+* The mouse is keyboard-only in copy mode — mouse events are ignored.
+* Rows are reconstructed from emulator glyphs; some spacing oddities can appear where an app filled a cell with double-width characters (not supported yet).
+* `alt+a` was chosen because tmux's classic `alt+[` collides with escape reporting of emulated apps.
+
+> 📸 **Screenshot coming here:** Copy mode showing a block selection (`ctrl+v`).
+> 🎬 **Video coming here:** Character-wise, line-wise, and block selection, then copying.

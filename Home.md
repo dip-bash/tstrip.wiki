@@ -1,70 +1,67 @@
-# Home
+# Welcome to ananta
 
-**ananta** is a scrollable tiling terminal multiplexer written in Go, heavily
-inspired by [niri](https://github.com/YaLTeR/niri) and
-[PaperWM](https://github.com/paperwm/PaperWM) on the terminal side, and by
-tmux on the session side.
+**ananta** is a friendly, scrollable tiling terminal multiplexer written in Go. It keeps your terminal sessions alive in the background and arranges your panes in neat columns on one endless horizontal strip — like a window manager, but inside your terminal.
 
-Panes live in columns on an endless horizontal strip. Focusing a column glides
-the viewport to it. Square borders, animated scrolling and zoom, an overview
-mode, a configurable status bar, mouse support, per-pane scrollback, vim-style
-copy mode, and tmux-style persistent sessions (detach / reattach).
+> 📸 **Screenshot coming here:** Ananta showing several panes in columns, with the status bar at the bottom.
+> 🎬 **Video coming here:** A 30-second clip showing focus moving between columns and panes opening.
 
-```
- ┌─────────────┬──────────────────────────┬───────────┐
- │             │                          │           │
- │  pane       │  focused pane            │  pane     │
- │             │                          │  ┌──────┐ │
- │             │                          │  │stack │ │
- │             │                          │  └──────┘ │
- └─────────────┴──────────────────────────┴───────────┘
-  1 │ 2/2  · copy · ·—————————  connected  ———————————·  cpu mem net  21:47 ? help
-```
+## What ananta does
 
-## Quick start
+* **Persistent sessions** — Start work, detach, close your terminal or drop SSH, and come back later. Everything keeps running.
+* **Tiling columns** — Panes live in columns that slide smoothly into view when you focus them.
+* **Animated** — Scrolling, zooming and resizing glide instead of jumping.
+* **Overview mode** — See every workspace and every pane at once, zoomed out.
+* **Copy mode** — Vim-style keyboard selection across your full scrollback history.
+* **Status bar** — Built-in widgets (CPU, memory, time, battery…) plus your own shell commands.
+* **Mouse support** — Click to focus, drag to select text inside a pane.
 
-```
+## Quick start (2 minutes)
+
+```bash
 git clone https://github.com/<you>/ananta
 cd ananta
 go mod tidy && make build
 ./ananta --init        # writes ~/.config/ananta/config.toml
-./ananta               # attach to session "main" (created on first use)
+./ananta               # opens session "main"
 ```
 
-That's it. The default leader key is **alt**; `alt+h/j/k/l` moves focus,
-`alt+enter` opens a new pane, `alt+d` detaches, `alt+o` opens the overview.
+That is all. The default leader key is **alt**:
+* `alt+enter` — open a new pane
+* `alt+h/j/k/l` — move focus around
+* `alt+d` — detach (keep working in the background)
+* `alt+o` — open the overview
 
-Go deeper:
+> 📸 **Screenshot coming here:** The first-run screen after `./ananta`, empty with a hint.
+> 🎬 **Video coming here:** End-to-end: build, init, open a pane, move focus, detach.
 
-* [Getting Started](Getting-Started) - first run, detach, reattach
-* [Key Bindings](Key-Bindings) - the full chord table (leader-based)
-* [Sessions](Sessions) - persistent background servers, `ananta ls`, `ananta kill`, Control a running session
-* [Workspaces and Layout](Workspaces-and-Layout) - columns, stacking, scrolling modes, overview
-* [Configuration](Configuration) - every option in `config.toml`
-* [Status Bar](Status-Bar) - built-in and custom shell widgets
-* [Scrollback](Scrollback) - history, wheel, copy mode
-* [Copy Mode](Copy-Mode) - vim-style visual selection across all history
-* [Mouse and Selection](Mouse-and-Selection)
-* [Copy and Paste](Copy-and-Paste) - OSC 52 + native clipboard tools
-* [Architecture](Architecture) - package layout, the server/client wire protocol, hacking guide
-* [FAQ](FAQ)
-* [Troubleshooting](Troubleshooting)
-* [Roadmap and Limitations](Roadmap-and-Limitations)
+## Where to go next
+
+| If you want to… | Read |
+|---|---|
+| Install and run for the first time | [Getting Started](Getting-Started) |
+| See every keyboard shortcut | [Key Bindings](Key-Bindings) |
+| Understand detach / reattach | [Sessions](Sessions) |
+| Learn columns, workspaces, overview | [Workspaces and Layout](Workspaces-and-Layout) |
+| Edit `config.toml` | [Configuration](Configuration) |
+| Customise the status bar | [Status Bar](Status-Bar) |
+| Use scrollback history | [Scrollback](Scrollback) |
+| Use vim-style copy mode | [Copy Mode](Copy-Mode) |
+| Use the mouse and select text | [Mouse and Selection](Mouse-and-Selection) |
+| Copy and paste between panes | [Copy and Paste](Copy-and-Paste) |
+| Understand how it works inside | [Architecture](Architecture) |
+| Answers to common questions | [FAQ](FAQ) |
+| Fix a problem | [Troubleshooting](Troubleshooting) |
+| What is planned / not yet done | [Roadmap and Limitations](Roadmap-and-Limitations) |
 
 ## Requirements
 
-* Linux (macOS builds and runs; the system-stat bar widgets need `/proc`
-  and hide themselves without it)
-* Go 1.22+ to build
-* A terminal. foot/kitty/konsole/wezterm/ghostty/alacritty work best; a
-  terminal with the
-  [kitty keyboard protocol](https://sw.kovidgoyal.net/kitty/keyboard-protocol/)
-  is required only if you bind `super`/`ctrl` as the leader.
+* Linux (macOS builds and runs too; system-stat widgets hide where `/proc` is missing)
+* Go 1.22+ to build from source
+* A terminal — foot, kitty, konsole, wezterm, ghostty and alacritty work best
 
-## One-paragraph pitch
+> 📸 **Screenshot coming here:** Ananta running inside a modern terminal emulator.
+> 🎬 **Video coming here:** Quick tour of the default layout and key shortcuts.
 
-tmux gives you persistent sessions; window managers give you the freedom of a
-scrollable strip of windows. ananta gives you both: every pane is a real
-program in a background server, so closing the terminal or dropping SSH never
-loses your work - and the layout is a niri-style horizontal strip with smooth
-animation instead of a fixed grid.
+---
+
+*The name "ananta" (Sanskrit) means "infinite" — like the endless strip of columns your panes live on.*

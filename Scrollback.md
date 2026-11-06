@@ -1,45 +1,38 @@
 # Scrollback
 
-Every pane keeps `scrollback_lines` (default 10000) history lines in the
-emulator (`internal/vt`, a vendored vt10x fork with an added scrollback
-ring). History includes the primary screen output only - programs that
-switch to the **alternate screen** (vim, less, htop, ...) write there and
-never touch scrollback, exactly as in a regular terminal.
+Every pane remembers its history. By default each pane keeps the last **10,000 lines** (`scrollback_lines` in `config.toml`). You can scroll back through it at any time.
+
+> 📸 **Screenshot coming here:** A pane scrolled back through history, with an `↑N` badge in the bar.
+> 🎬 **Video coming here:** Scrolling back and returning to the live screen.
 
 ## Ways to scroll
 
 | Input | Effect |
 |---|---|
-| Mouse wheel over a pane | 3 lines towards/away from history |
-| `shift+pageup` / `shift+pagedown` | half the pane height at a time |
-| [Copy mode](Copy-Mode) | full vim motions across all history |
-| Dragging a selection past an edge | auto-scroll while dragging |
+| Mouse wheel over a pane | 3 lines towards or away from history |
+| `shift+pageup` / `shift+pagedown` | Half the pane height at a time |
+| Copy mode (`alt+a`) | Full vim motions across all history |
+| Drag a selection past the top/bottom edge | Auto-scroll while dragging |
 
-Scrolling *anchors* the pane to an absolute history row; the pane shows the
-same content even as new output lands below (`Anchored`/`Top` in
-`internal/pane`). A small `↑N` badge in the bar's `mode` widget tells you how
-far back you are.
+When you scroll, the pane **anchors** to an absolute history row — it shows the same content even as new output arrives below. A small `↑N` badge in the bar's `mode` widget tells you how far back you are.
 
-**Typing returns to live.** Any keypress forwarded to a pane first clears the
-anchor.
+**Typing returns to live.** Any keypress forwarded to a pane first clears the anchor, so you snap back to the newest output.
 
-Full-screen apps without mouse mode get **arrow keys** for the wheel (with
-application-cursor mode respected); apps that asked for mouse reports
-receive raw wheel events instead.
+Full-screen programs that do not use mouse mode get arrow keys for the wheel (like a regular terminal). Apps that asked for mouse reports receive raw wheel events instead.
 
-## What's kept and what's trimmed
+## What is kept and what is trimmed
 
-* The emulator stores history trimmed of trailing blank cells, so a
-  panicking program spitting 10k empty-ish lines doesn't bloat memory.
-* The limit is enforced lazily: over the limit the oldest lines are dropped
-  from the front of the ring.
-* `CSI J 3`-style "clear scrollback" sequences from the app are honoured
-  (`clearScrollback`).
-* Scrolling off the *alternate* screen never records history.
+* History stores lines trimmed of trailing blank cells, so a program spitting thousands of empty lines does not bloat memory.
+* The limit is enforced lazily: over the limit, the oldest lines are dropped from the front.
+* Apps can clear scrollback with `CSI J 3`-style sequences; ananta honours them.
+* Scrolling off the **alternate screen** (used by vim, less, htop, …) never records history — alternate screens have no history, exactly like a regular terminal.
 
 ## History vs. resize
 
-History is **not** re-wrapped when a pane is resized: the stored lines keep
-whatever width they had at the time. That is the same trade-off tmux' default
-made before `on`: widening shows extra space on the right of old lines rather
-than re-flowing words. (See [Roadmap and Limitations](Roadmap-and-Limitations).)
+History is **not re-wrapped when a pane is resized**. Old lines keep the width they had when captured. Widening shows extra space on the right of old lines rather than re-flowing words — the same trade-off tmux made by default.
+
+> 🎬 **Video coming here:** Resizing a pane and seeing old lines keep their original width.
+
+---
+
+**Next:** [Copy Mode](Copy-Mode) explains how to select and copy text from your scrollback history.

@@ -1,40 +1,35 @@
 # Roadmap and Limitations
 
-Known gaps, honest list. Pull requests welcome.
+An honest list of what ananta cannot do yet, and what is planned. Pull requests are welcome.
 
-## Hard limitations today
+## Known limitations today
 
-| Limitation | Why / impact |
+| Limitation | What it means |
 |---|---|
-| **No double-width glyphs** (CJK, emoji, ambiguous-width) | `internal/screen` treats every rune as one cell; the renderer's column bookkeeping desyncs from the real terminal's cursor. Text display with CJK/emoji corrupts; width math in the bar/help also counts runes. |
-| **History is not re-wrapped on resize** | Old lines keep their width at capture time; widening shows columns of air on the right rather than re-flowing like tmux's `screen`/zellij fully reflow. |
-| **One client per session** | A second attach displaces the first; no shared read-only observer. |
-| **No bracketed paste emulation into panes** | Pasting multi-line text works, but shells cannot distinguish it from typing. |
-| **No insertion (IRM) mode in the emulator** | A rare requirement; apps toggling mode 4 render imperfectly. |
-| **No session state persistence** | Everything is in memory; server restart restarts from your shell. Sessions are not saved to disk ever. |
-| **No screenshot / dump mode** | Panes render only to the attached client; there is no `capture-pane`-style text dump of a pane's visible state. |
+| **No double-width glyphs** (CJK, emoji) | Every rune counts as one cell. Text with CJK or emoji can look misaligned, and width math in the bar and help also counts runes. |
+| **History is not re-wrapped on resize** | Old lines keep the width they had when captured. Widening shows extra space on the right instead of re-flowing words. |
+| **One client per session** | A second attach displaces the first. There is no read-only observer mode yet. |
+| **No bracketed paste emulation** | Multi-line paste works, but shells cannot distinguish it from typing. |
+| **No insertion (IRM) mode** | Apps toggling mode 4 render imperfectly (rare). |
+| **No session state on disk** | Everything is in memory. A server restart starts fresh from your shell. |
+| **No screenshot/dump mode** | Panes render only to the attached client. There is no `capture-pane`-style text dump. |
 
 ## Planned
 
-* wcwidth / wide-rune handling in the renderer/core.
-* ` termination-aware` line rewrap on pane resize.
+* wcwidth / wide-rune handling in the renderer and core.
+* Line rewrap on pane resize.
 * Multiple observers (read-only "spectator" attach).
-* Sixel / image protocols: not on the list, but not forbidden either.
-* Better copy-mode `word-wrap`-aware selection across wrapped lines.
+* Sixel / image protocols — not on the list, but not ruled out either.
+* Better copy-mode selection across wrapped lines.
 
-## Notes towards your own edits
+## Notes if you want to contribute
 
-* The action table is the cornerstone (config/actions.go): the help screen is
-  generated from it and the keymaps validate against it.
-* The emulator (`internal/vt`) is a vendored check-in; changes there should
-  stay conservative (upstream upstream is unmaintained) and re-run the
-  scrollback tests.
-* Rendering lives on a one goroutine invariant; if you add "hot" info
-  sources for the bar, keep they notify-only (`m.dirty <- struct{}{}` +
-  `default:`), which is beautifully readable.
+* The action table (`config/actions.go`) is the cornerstone — the help screen is generated from it and keymaps validate against it.
+* The emulator (`internal/vt`) is a vendored check-in. Keep changes conservative (upstream is unmaintained) and re-run the scrollback tests.
+* Rendering lives on one goroutine. If you add live info sources for the bar, keep them notify-only (`m.dirty <- struct{}{}` + `default:`).
+
+> 🎬 **Video coming here:** A quick tour of the codebase for new contributors.
 
 ---
 
-*Want to help?* The contributing surface area is deliberately tiny: mux
-actions, bar widgets, key parsing, emulator fixes. See
-[Architecture](Architecture) for the map.
+Want to help? The contributing surface is deliberately small: mux actions, bar widgets, key parsing, and emulator fixes. See [Architecture](Architecture) for the map.

@@ -28,7 +28,6 @@ An honest list of what ananta cannot do yet, and what is planned. Pull requests 
 * The emulator (`internal/vt`) is a vendored check-in. Keep changes conservative (upstream is unmaintained) and re-run the scrollback tests.
 * Rendering lives on one goroutine. If you add live info sources for the bar, keep them notify-only (`m.dirty <- struct{}{}` + `default:`).
 
-> 🎬 **Video coming here:** A quick tour of the codebase for new contributors.
 
 ---
 

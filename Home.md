@@ -5,6 +5,8 @@
 <img src="https://github.com/user-attachments/assets/9adab221-6cbd-445f-85e9-23db34a96f3f" alt="welcome-ant" width="100%" />
 
 
+[welcome-ant.webm](https://github.com/user-attachments/assets/19133bd9-32c3-4e54-b5ac-2ff1911008d7)
+
 ## What ananta does
 
 * **Persistent sessions** — Start work, detach, close your terminal or drop SSH, and come back later. Everything keeps running.
@@ -59,7 +61,6 @@ That is all. The default leader key is **alt**:
 * Go 1.22+ to build from source
 * A terminal — foot, kitty, konsole, wezterm, ghostty and alacritty work best
 
-[welcome-ant.webm](https://github.com/user-attachments/assets/19133bd9-32c3-4e54-b5ac-2ff1911008d7)
 ---
 
 *The name "ananta" (Sanskrit) means "infinite" — like the endless strip of columns your panes live on.*

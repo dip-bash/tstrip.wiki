@@ -33,8 +33,6 @@ That is all. The default leader key is **alt**:
 * `alt+d` — detach (keep working in the background)
 * `alt+o` — open the overview
 
-> 📸 **Screenshot coming here:** The first-run screen after `./ananta`, empty with a hint.
-> 🎬 **Video coming here:** End-to-end: build, init, open a pane, move focus, detach.
 
 ## Where to go next
 

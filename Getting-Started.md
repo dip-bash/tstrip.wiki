@@ -2,8 +2,6 @@
 
 Follow these steps to build, install, and run ananta for the first time.
 
-> 🎬 **Video coming here:** A step-by-step walkthrough of this whole page, from download to your first pane.
-
 ## Step 1 — Download or build
 
 ### Option A: Install from a release (easiest)
@@ -26,8 +24,8 @@ make build
 
 This produces a file called `ananta` in the current folder.
 
-> 📸 **Screenshot coming here:** Terminal showing a successful `make build`.
-> 🎬 **Video coming here:** Building ananta from source.
+<img src="https://github.com/user-attachments/assets/23ba3163-dfa8-4c3c-a702-3d7c7a679803" alt="welcome-ant" width="100%" />
+
 
 ## Step 2 — Create your config
 
@@ -44,7 +42,7 @@ This writes two files to `~/.config/ananta/`:
 
 You do not need to edit anything yet. The built-in defaults work great.
 
-> 📸 **Screenshot coming here:** The `~/.config/ananta/` folder with the two new files.
+<img src="https://github.com/user-attachments/assets/d7b4614c-ff1f-4840-a39c-5574b43db250" alt="welcome-ant" width="100%" />
 
 ## Step 3 — Start ananta
 
@@ -54,8 +52,8 @@ You do not need to edit anything yet. The built-in defaults work great.
 
 This opens session "main". The first time, it starts a background server and attaches to it. You will see an empty workspace.
 
-> 📸 **Screenshot coming here:** Ananta running for the first time, empty workspace with the hint text.
-> 🎬 **Video coming here:** Starting ananta for the first time.
+<img width="100%" alt="empty-ant" src="https://github.com/user-attachments/assets/a563f09a-9897-4375-ba9d-e96f6a870f50" />
+
 
 ## Step 4 — Your first minutes inside ananta
 
@@ -74,8 +72,9 @@ Try these right away:
 | `alt+d` | Detach — the session keeps running |
 | `alt+Q` | Quit the session for good |
 
-> 📸 **Screenshot coming here:** Ananta with two panes open side by side.
-> 🎬 **Video coming here:** Opening panes, moving focus, switching workspaces.
+
+<img width="100%" alt="one-pane-ant" src="https://github.com/user-attachments/assets/fb06e0fe-464f-4031-bd8d-d3646ee38c22" />
+
 
 ### A tiny demo to try
 
@@ -89,8 +88,8 @@ Open a pane and run a command that keeps printing, so you can see scrollback in 
 6. Close your terminal
 7. Reopen a terminal and run `./ananta` — your `yes` process is still running
 
-> 📸 **Screenshot coming here:** A pane running `yes`, showing scrolling history.
-> 🎬 **Video coming here:** The tiny demo above, start to finish.
+<img width="100%" alt="scrollback-ant" src="https://github.com/user-attachments/assets/0a625fd7-4a46-4128-9a83-8a593f1425b9" />
+
 
 ## Step 5 — Detach and come back later
 
@@ -106,9 +105,8 @@ alt+d        # detach; close your terminal if you want
 ./ananta ls         # list all live sessions
 ./ananta kill work  # end a session and everything in it
 ```
+<img width="100%" alt="session-ls-ananta" src="https://github.com/user-attachments/assets/9a4ea9de-c38a-4362-b162-c47cb18da0c6" />
 
-> 📸 **Screenshot coming here:** Output of `ananta ls` showing sessions.
-> 🎬 **Video coming here:** Detach, close terminal, reattach from a different terminal.
 
 ## Step 6 — Control ananta from outside
 
@@ -126,9 +124,6 @@ ananta close                       # close the focused pane
 ananta list                        # list panes
 ananta action overview             # run any action by name
 ```
-
-> 📸 **Screenshot coming here:** Terminal running `ananta open "htop"` and `ananta ls`.
-> 🎬 **Video coming here:** Controlling a running session from another terminal window.
 
 ## Next steps
 

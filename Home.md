@@ -2,8 +2,8 @@
 
 **ananta** is a friendly, scrollable tiling terminal multiplexer written in Go. It keeps your terminal sessions alive in the background and arranges your panes in neat columns on one endless horizontal strip — like a window manager, but inside your terminal.
 
-> 📸 **Screenshot coming here:** Ananta showing several panes in columns, with the status bar at the bottom.
-> 🎬 **Video coming here:** A 30-second clip showing focus moving between columns and panes opening.
+<img src="https://github.com/user-attachments/assets/9adab221-6cbd-445f-85e9-23db34a96f3f" alt="welcome-ant" width="100%" />
+
 
 ## What ananta does
 
@@ -59,9 +59,7 @@ That is all. The default leader key is **alt**:
 * Go 1.22+ to build from source
 * A terminal — foot, kitty, konsole, wezterm, ghostty and alacritty work best
 
-> 📸 **Screenshot coming here:** Ananta running inside a modern terminal emulator.
-> 🎬 **Video coming here:** Quick tour of the default layout and key shortcuts.
-
+[welcome-ant.webm](https://github.com/user-attachments/assets/19133bd9-32c3-4e54-b5ac-2ff1911008d7)
 ---
 
 *The name "ananta" (Sanskrit) means "infinite" — like the endless strip of columns your panes live on.*
